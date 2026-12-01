@@ -1,0 +1,157 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MSD | MSS Bug Reporter</title>
+
+<style>
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        background: white;
+        color: #222;
+        font-family: Arial, sans-serif;
+        margin: 0;
+    }
+
+    header {
+        background: #202020;
+        color: white;
+        text-align: center;
+        padding: 25px;
+    }
+
+    header h1 {
+        margin: 0;
+    }
+
+    main {
+        max-width: 600px;
+        margin: 40px auto;
+        padding: 20px;
+    }
+
+    form {
+        background: white;
+        border: 1px solid #ddd;
+        border-radius: 12px;
+        padding: 25px;
+        box-shadow: 0 4px 20px #0000000d;
+    }
+
+    label {
+        display: block;
+        font-weight: bold;
+        margin: 18px 0 8px;
+    }
+
+    input, select, textarea {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        font: inherit;
+        background: white;
+        color: #222;
+    }
+
+    textarea {
+        min-height: 160px;
+        resize: vertical;
+    }
+
+    button {
+        background: #219653;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        padding: 14px;
+        width: 100%;
+        margin-top: 20px;
+        font-size: 16px;
+        font-weight: bold;
+        cursor: pointer;
+    }
+
+    button:hover {
+        background: #18783f;
+    }
+
+    footer {
+        text-align: center;
+        color: #777;
+        padding: 20px;
+        font-size: 14px;
+    }
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>MSD</h1>
+    <p>My Singing Scratchlings — Bug Reporter</p>
+</header>
+
+<main>
+    <form id="bugForm">
+        <h2>Report a Bug</h2>
+        <p>Found a bug in My Singing Scratchlings?
+        Let MSD know!</p>
+
+        <label for="username">Username (Optional)</label>
+        <input id="username" name="username"
+               maxlength="50"
+               placeholder="Your username">
+
+        <label for="category">Bug Category</label>
+        <select id="category" name="category" required>
+            <option value="">Choose a category</option>
+            <option>Gameplay</option>
+            <option>Audio / Music</option>
+            <option>Monsters</option>
+            <option>Mixing</option>
+            <option>Visuals / Animation</option>
+            <option>Interface</option>
+            <option>Performance</option>
+            <option>Other</option>
+        </select>
+
+        <label for="description">Describe the Bug</label>
+        <textarea id="description"
+                  name="description"
+                  maxlength="2000"
+                  placeholder="Describe what happened..."
+                  required></textarea>
+
+        <small>
+            Please only report game-related bugs.
+            Do not include personal information.
+        </small>
+
+        <button type="submit">Submit Bug Report</button>
+
+        <p id="status" role="status"></p>
+    </form>
+</main>
+
+<footer>
+    MSD — My Singing Daily
+</footer>
+
+<script>
+    document.getElementById("bugForm")
+        .addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            document.getElementById("status").textContent =
+                "Preview only: report delivery is not connected yet.";
+        });
+</script>
+
+</body>
+</html>
